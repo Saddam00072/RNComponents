@@ -1,45 +1,44 @@
 /**
- * Sample React Native App
- * https://github.com/facebook/react-native
+ * RNSkeleton – App entry point
  *
- * @format
+ * ── Theme control ────────────────────────────────────────────────────────────
+ *
+ * DEV / testing  →  src/core/config/appConfig.ts
+ *   Set DEV_THEME_OVERRIDE to 'light' | 'dark' | 'system' | null
+ *   Only active in debug builds (__DEV__). Does NOT affect production.
+ *
+ * Production (user settings page)  →  call setThemeMode() from useTheme()
+ *   setThemeMode('dark')    // user picks dark
+ *   setThemeMode('light')   // user picks light
+ *   setThemeMode('system')  // follow device
+ *   The choice is automatically persisted via AsyncStorage.
+ *
+ * Default on first launch  →  DEFAULT_THEME_MODE in appConfig.ts
+ * ─────────────────────────────────────────────────────────────────────────────
  */
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { NavigationContainer } from '@react-navigation/native';
+import React from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { RootStack } from './src/app/navigation/stacks/RootStack';
+import { ThemeProvider } from './src/app/providers';
+
+function AppContent() {
+  return (
+    <NavigationContainer>
+      <RootStack />
+    </NavigationContainer>
+  );
+}
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+      <ThemeProvider>
+        <AppContent />
+      </ThemeProvider>
     </SafeAreaProvider>
   );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;
